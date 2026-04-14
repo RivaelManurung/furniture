@@ -1,0 +1,677 @@
+================================================================
+  FITUR LENGKAP WEBSITE FURNITURE + ADMIN PANEL
+  Stack: Next.js 15 | PostgreSQL | Prisma | NextAuth | Midtrans
+================================================================
+
+
+================================================================
+  BAGIAN 1: STOREFRONT (HALAMAN PUBLIK)
+================================================================
+
+----------------------------------------------------------------
+1.1 HALAMAN UTAMA (HOME)
+----------------------------------------------------------------
+- Hero section dengan banner promosi (gambar/teks bisa diubah dari admin)
+- Featured products — produk unggulan pilihan admin
+- New arrivals — produk terbaru otomatis berdasarkan tanggal
+- Best sellers — produk terlaris berdasarkan jumlah order
+- Kategori produk dengan foto (sofa, meja, kursi, lemari, dll)
+- Testimoni / review pelanggan
+- Banner promosi / diskon aktif
+- Section "Tentang Toko" singkat
+- Footer: kontak, sosial media, link penting, jam operasional
+
+----------------------------------------------------------------
+1.2 KATALOG PRODUK
+----------------------------------------------------------------
+- Grid / list view produk (bisa toggle)
+- Filter berdasarkan:
+    - Kategori (sofa, meja makan, kursi, lemari, dll)
+    - Sub-kategori
+    - Range harga (slider min-max)
+    - Material (kayu jati, rotan, MDF, dll)
+    - Warna
+    - Ukuran / dimensi
+    - Ketersediaan stok
+    - Rating produk
+- Sort berdasarkan:
+    - Harga terendah
+    - Harga tertinggi
+    - Terbaru
+    - Terlaris
+    - Rating tertinggi
+- Pagination atau infinite scroll
+- Jumlah hasil filter ditampilkan
+- Reset filter
+- Badge label produk: "New", "Best Seller", "Diskon", "Habis"
+
+----------------------------------------------------------------
+1.3 HALAMAN DETAIL PRODUK
+----------------------------------------------------------------
+- Gallery foto produk (multi-foto, bisa zoom, swipe mobile)
+- Nama produk, SKU, kategori
+- Harga (harga asli + harga coret jika diskon)
+- Badge diskon (persentase)
+- Deskripsi lengkap produk
+- Spesifikasi teknis:
+    - Dimensi (P x L x T dalam cm)
+    - Material / bahan
+    - Warna tersedia
+    - Berat produk
+    - Kapasitas / fungsi
+    - Garansi
+- Pilih varian (warna, ukuran, material) jika ada
+- Pilih quantity
+- Tombol "Tambah ke Keranjang"
+- Tombol "Beli Sekarang" (langsung ke checkout)
+- Tombol "Tambah ke Wishlist"
+- Tombol "Tanya via WhatsApp"
+- Estimasi berat untuk ongkos kirim
+- Status stok (tersedia / terbatas / habis)
+- Tab informasi:
+    - Deskripsi
+    - Spesifikasi
+    - Cara perawatan
+    - Kebijakan pengiriman
+    - Kebijakan return
+- Produk terkait / rekomendasi
+- Produk yang sering dibeli bersama
+- Section review & rating produk
+
+----------------------------------------------------------------
+1.4 PENCARIAN PRODUK
+----------------------------------------------------------------
+- Search bar di header (bisa akses dari semua halaman)
+- Autocomplete / saran pencarian saat mengetik
+- Search by nama produk, kategori, material
+- Halaman hasil pencarian dengan filter
+- Tampilkan "tidak ditemukan" + saran produk lain jika kosong
+- Riwayat pencarian (local storage)
+
+----------------------------------------------------------------
+1.5 KERANJANG BELANJA
+----------------------------------------------------------------
+- Tampilkan semua item yang ditambahkan
+- Foto, nama, varian, harga per item
+- Update quantity langsung di keranjang
+- Hapus item dari keranjang
+- Subtotal per item
+- Total harga sebelum ongkir
+- Input kode voucher / promo
+- Estimasi ongkos kirim (input kota tujuan)
+- Total keseluruhan (produk + ongkir - diskon)
+- Tombol lanjut ke checkout
+- Tombol lanjut belanja
+- Keranjang disimpan di local storage (tanpa login)
+- Notif jika stok berubah saat item di keranjang
+
+----------------------------------------------------------------
+1.6 CHECKOUT
+----------------------------------------------------------------
+- Form data penerima:
+    - Nama lengkap
+    - Nomor telepon
+    - Email
+    - Alamat lengkap
+    - Kota / kabupaten
+    - Provinsi
+    - Kode pos
+- Pilih metode pengiriman:
+    - JNE, J&T, SiCepat, Anteraja, dll (via RajaOngkir)
+    - Opsi flat rate / gratis ongkir jika ada promo
+    - Estimasi hari tiba
+- Pilih metode pembayaran (via Midtrans):
+    - Transfer bank (BCA, Mandiri, BRI, BNI)
+    - Virtual account
+    - QRIS
+    - GoPay, OVO, Dana, ShopeePay
+    - Kartu kredit / debit
+    - Indomaret / Alfamart
+- Ringkasan order sebelum bayar
+- Input catatan / note untuk pesanan
+- Konfirmasi & bayar
+- Redirect ke halaman payment Midtrans
+
+----------------------------------------------------------------
+1.7 HALAMAN STATUS PEMBAYARAN
+----------------------------------------------------------------
+- Halaman sukses setelah pembayaran berhasil
+- Halaman pending (untuk transfer bank)
+- Halaman gagal / expired dengan opsi bayar ulang
+- Nomor order ditampilkan
+- Instruksi pembayaran (untuk VA / transfer)
+- Countdown batas waktu pembayaran
+- Tombol cek status order
+- Email konfirmasi dikirim otomatis
+
+----------------------------------------------------------------
+1.8 CEK STATUS ORDER (TANPA LOGIN)
+----------------------------------------------------------------
+- Form input nomor order + email / no HP
+- Timeline status order:
+    - Menunggu pembayaran
+    - Pembayaran dikonfirmasi
+    - Diproses / packing
+    - Dikirim (+ nomor resi)
+    - Selesai / diterima
+    - Dibatalkan
+- Detail produk yang dipesan
+- Info pengiriman & nomor resi
+- Tombol lacak paket (link ke website kurir)
+
+----------------------------------------------------------------
+1.9 WISHLIST
+----------------------------------------------------------------
+- Simpan produk favorit (tanpa login, pakai local storage)
+- Tampilkan daftar wishlist
+- Hapus dari wishlist
+- Pindah ke keranjang dari wishlist
+- Badge jumlah item wishlist di header
+
+----------------------------------------------------------------
+1.10 HALAMAN STATIS
+----------------------------------------------------------------
+- Tentang Kami
+- Kebijakan Pengiriman
+- Kebijakan Return & Refund
+- Syarat dan Ketentuan
+- Kebijakan Privasi
+- FAQ (accordion)
+- Kontak Kami (form + peta Google Maps)
+- Halaman 404 custom
+
+
+================================================================
+  BAGIAN 2: AKUN CUSTOMER
+================================================================
+
+----------------------------------------------------------------
+2.1 AUTENTIKASI CUSTOMER
+----------------------------------------------------------------
+- Registrasi dengan email + password
+- Verifikasi email setelah daftar
+- Login dengan email + password
+- Login dengan Google (OAuth)
+- Lupa password (reset via email)
+- Logout
+
+----------------------------------------------------------------
+2.2 DASHBOARD CUSTOMER
+----------------------------------------------------------------
+- Ringkasan: total order, order aktif, wishlist tersimpan
+- Order terbaru (3-5 order terakhir)
+- Shortcut ke fitur utama
+
+----------------------------------------------------------------
+2.3 RIWAYAT ORDER
+----------------------------------------------------------------
+- Daftar semua order dengan filter status
+- Detail setiap order
+- Download invoice PDF
+- Beli lagi (re-order) dengan satu klik
+- Ajukan return / komplain
+- Tulis review produk (setelah order selesai)
+
+----------------------------------------------------------------
+2.4 PROFIL & ALAMAT
+----------------------------------------------------------------
+- Edit nama, email, nomor telepon
+- Ganti password
+- Ganti foto profil
+- Kelola buku alamat (simpan beberapa alamat)
+- Set alamat utama
+
+----------------------------------------------------------------
+2.5 NOTIFIKASI
+----------------------------------------------------------------
+- Email otomatis:
+    - Konfirmasi order masuk
+    - Konfirmasi pembayaran berhasil
+    - Order sedang diproses
+    - Order dikirim (+ resi)
+    - Order selesai
+    - Reset password
+- Push notifikasi browser (opsional)
+
+
+================================================================
+  BAGIAN 3: ADMIN PANEL
+================================================================
+
+----------------------------------------------------------------
+3.1 DASHBOARD ADMIN
+----------------------------------------------------------------
+- Statistik hari ini:
+    - Total pendapatan hari ini
+    - Jumlah order masuk
+    - Order menunggu diproses
+    - Pengunjung website
+- Grafik pendapatan (harian / mingguan / bulanan / tahunan)
+- Grafik jumlah order per periode
+- Produk terlaris (top 5 / top 10)
+- Order terbaru (5 order terakhir)
+- Stok hampir habis (alert produk stok < threshold)
+- Customer baru bulan ini
+- Ringkasan pembayaran (sudah lunas vs pending)
+
+----------------------------------------------------------------
+3.2 MANAJEMEN PRODUK
+----------------------------------------------------------------
+
+>> Daftar Produk
+- Tabel semua produk dengan kolom: foto, nama, SKU, kategori, harga, stok, status, tanggal dibuat
+- Filter: kategori, status (aktif/nonaktif/draft), stok (tersedia/habis)
+- Sort semua kolom
+- Search produk by nama / SKU
+- Bulk action: aktifkan, nonaktifkan, hapus, pindah kategori
+- Export daftar produk ke CSV / Excel
+
+>> Tambah / Edit Produk
+- Nama produk
+- SKU (auto-generate atau manual)
+- Deskripsi lengkap (rich text editor)
+- Kategori & sub-kategori
+- Tags / label
+- Upload foto (multi-foto, drag & drop, urutan bisa diatur)
+    - Crop / resize otomatis
+    - Set foto utama
+    - Minimal 1, maksimal 10 foto
+- Harga jual
+- Harga coret (harga asli sebelum diskon)
+- Stok (angka)
+- Threshold alert stok habis
+- Berat (gram) untuk kalkulasi ongkir
+- Dimensi produk (P x L x T)
+- Material / bahan
+- Varian produk:
+    - Tambah opsi varian (warna, ukuran, material)
+    - Setiap kombinasi varian punya stok & harga sendiri
+- Status: Draft / Aktif / Nonaktif / Habis
+- Featured / Best Seller toggle
+- Meta title & meta description (SEO)
+- Slug URL custom
+- Simpan sebagai draft atau langsung publish
+
+>> Manajemen Stok
+- Update stok per produk / per varian
+- Riwayat perubahan stok
+- Notif otomatis jika stok di bawah threshold
+- Import stok massal via CSV
+
+----------------------------------------------------------------
+3.3 MANAJEMEN KATEGORI
+----------------------------------------------------------------
+- Daftar semua kategori dan sub-kategori
+- Tambah / edit / hapus kategori
+- Upload foto / ikon kategori
+- Atur urutan tampil di storefront (drag & drop)
+- Aktifkan / nonaktifkan kategori
+- Jumlah produk per kategori
+
+----------------------------------------------------------------
+3.4 MANAJEMEN ORDER
+----------------------------------------------------------------
+
+>> Daftar Order
+- Tabel semua order: nomor order, customer, tanggal, total, status pembayaran, status pengiriman
+- Filter: status, tanggal, metode pembayaran, kurir
+- Search: nomor order, nama customer, email
+- Export order ke CSV / Excel
+- Bulk update status
+
+>> Detail Order
+- Info customer & alamat pengiriman
+- Daftar produk yang dipesan + foto + harga + qty
+- Subtotal, diskon, ongkir, total
+- Status pembayaran (Midtrans)
+- Timeline status order
+- Update status order manual:
+    - Konfirmasi pembayaran
+    - Tandai sedang diproses
+    - Tandai sudah dikirim (input nomor resi + kurir)
+    - Tandai selesai
+    - Batalkan order (dengan alasan)
+- Kirim notif email ke customer saat update status
+- Cetak invoice PDF
+- Tambah catatan internal (tidak terlihat customer)
+
+----------------------------------------------------------------
+3.5 MANAJEMEN PEMBAYARAN
+----------------------------------------------------------------
+- Daftar semua transaksi pembayaran
+- Status: Sukses / Pending / Gagal / Refund / Expired
+- Filter by status, metode, tanggal
+- Detail transaksi per order
+- Midtrans dashboard terintegrasi
+- Proses refund manual
+- Konfirmasi pembayaran manual (untuk transfer langsung)
+
+----------------------------------------------------------------
+3.6 MANAJEMEN CUSTOMER
+----------------------------------------------------------------
+- Daftar semua customer terdaftar
+- Info: nama, email, tanggal daftar, total order, total belanja
+- Search & filter customer
+- Detail customer: profil + riwayat semua order
+- Blokir / aktifkan akun customer
+- Export data customer ke CSV
+
+----------------------------------------------------------------
+3.7 PROMO & DISKON
+----------------------------------------------------------------
+
+>> Kode Voucher
+- Buat kode voucher manual atau auto-generate
+- Tipe diskon: persentase (%) atau nominal (Rp)
+- Minimum pembelian
+- Maksimum diskon (untuk tipe persentase)
+- Berlaku untuk: semua produk / kategori tertentu / produk tertentu
+- Batas penggunaan total
+- Batas penggunaan per customer
+- Tanggal berlaku (start & end date)
+- Aktifkan / nonaktifkan voucher
+- Laporan penggunaan voucher
+
+>> Diskon Produk
+- Set harga coret langsung di produk
+- Diskon massal per kategori (persentase)
+- Jadwalkan diskon (mulai & selesai otomatis)
+
+----------------------------------------------------------------
+3.8 LAPORAN & ANALITIK
+----------------------------------------------------------------
+
+>> Laporan Penjualan
+- Grafik pendapatan per hari / minggu / bulan / tahun
+- Perbandingan periode (bulan ini vs bulan lalu)
+- Total order, rata-rata nilai order
+- Breakdown per metode pembayaran
+- Breakdown per kurir
+
+>> Laporan Produk
+- Produk terlaris (berdasarkan qty dan revenue)
+- Produk paling sering dilihat
+- Produk yang sering di-wishlist
+- Stok produk (ringkasan keseluruhan)
+
+>> Laporan Customer
+- Customer baru per periode
+- Customer paling sering beli
+- Customer dengan belanja terbanyak
+- Grafik retensi customer
+
+>> Export
+- Semua laporan bisa di-export ke CSV / Excel
+- Export invoice semua order dalam rentang tanggal
+
+----------------------------------------------------------------
+3.9 MANAJEMEN KONTEN
+----------------------------------------------------------------
+
+>> Banner & Hero
+- Upload foto banner homepage
+- Atur link banner (ke produk / kategori / promo)
+- Jadwalkan banner aktif / nonaktif
+- Urutan tampil banner (carousel)
+
+>> Halaman Statis
+- Edit konten: Tentang Kami, FAQ, Kebijakan Pengiriman, dll
+- Rich text editor dengan preview
+- Simpan sebagai draft atau langsung publish
+
+>> Testimoni
+- Tambah / edit / hapus testimoni customer
+- Upload foto customer
+- Tampilkan / sembunyikan di homepage
+
+>> Pengumuman / Pop-up
+- Buat pengumuman sitewide (banner atas)
+- Pop-up promosi (schedule kapan muncul)
+
+----------------------------------------------------------------
+3.10 PENGATURAN TOKO
+----------------------------------------------------------------
+
+>> Informasi Toko
+- Nama toko, logo, favicon
+- Deskripsi toko (untuk SEO)
+- Email, nomor telepon, WhatsApp
+- Alamat toko / gudang
+- Jam operasional
+- Link sosial media
+
+>> Pengaturan Pengiriman
+- Daftar kurir aktif (JNE, J&T, SiCepat, dll)
+- Berat maksimum per kurir
+- Flat rate shipping (opsional)
+- Gratis ongkir (minimum pembelian)
+- Origin pengiriman (kota asal)
+- RajaOngkir API key
+
+>> Pengaturan Pembayaran
+- Midtrans API key (Sandbox / Production)
+- Aktifkan / nonaktifkan metode pembayaran tertentu
+- Batas waktu pembayaran (jam)
+- Rekening bank untuk transfer manual
+
+>> Pengaturan Email
+- SMTP konfigurasi
+- Template email (order masuk, pengiriman, dll)
+- Test kirim email
+
+>> Pengaturan SEO
+- Default meta title & description
+- Google Analytics ID
+- Google Search Console verification
+- Facebook Pixel ID
+
+>> Pengaturan Akun Admin
+- Ganti password admin
+- Kelola admin lain (tambah, edit, hapus)
+- Role admin:
+    - Super Admin (akses penuh)
+    - Manager (semua kecuali pengaturan)
+    - Staff (order & produk saja)
+    - Finance (laporan & pembayaran saja)
+- Log aktivitas admin (siapa mengubah apa)
+
+
+================================================================
+  BAGIAN 4: SISTEM & TEKNIKAL
+================================================================
+
+----------------------------------------------------------------
+4.1 AUTENTIKASI & KEAMANAN
+----------------------------------------------------------------
+- JWT authentication (NextAuth.js)
+- Session management
+- Rate limiting pada endpoint kritis
+- CSRF protection
+- XSS protection
+- SQL injection protection (Prisma ORM)
+- Enkripsi password (bcrypt)
+- HTTPS only
+- Middleware route protection (admin vs publik)
+
+----------------------------------------------------------------
+4.2 UPLOAD & MEDIA
+----------------------------------------------------------------
+- Upload foto produk via Uploadthing
+- Kompresi otomatis gambar
+- Resize otomatis ke multiple ukuran (thumbnail, medium, large)
+- Format yang didukung: JPG, PNG, WebP
+- Maksimal ukuran file: 5MB per foto
+- CDN delivery untuk kecepatan loading
+
+----------------------------------------------------------------
+4.3 PAYMENT GATEWAY (MIDTRANS)
+----------------------------------------------------------------
+- Snap.js untuk payment page
+- Server-side order creation
+- Webhook handler untuk update status otomatis
+- Signature verification webhook
+- Retry logic untuk webhook gagal
+- Logging semua transaksi
+- Support semua metode Midtrans
+
+----------------------------------------------------------------
+4.4 EMAIL SISTEM
+----------------------------------------------------------------
+- Transactional email via Nodemailer / Resend
+- Template HTML email yang profesional
+- Email triggers:
+    - Registrasi berhasil (verifikasi)
+    - Order masuk (ke customer)
+    - Notif order baru (ke admin)
+    - Pembayaran berhasil
+    - Order sedang diproses
+    - Order dikirim (+ resi)
+    - Order selesai
+    - Reset password
+    - Voucher / promo
+
+----------------------------------------------------------------
+4.5 SEO & PERFORMA
+----------------------------------------------------------------
+- Server-side rendering (SSR) untuk halaman produk & kategori
+- Static generation untuk halaman statis
+- Dynamic sitemap.xml otomatis
+- robots.txt
+- Open Graph tags (preview link di WhatsApp / sosmed)
+- Schema markup (Product, BreadcrumbList)
+- Image lazy loading
+- Core Web Vitals optimization
+- Canonical URL
+
+----------------------------------------------------------------
+4.6 INTEGRASI EKSTERNAL
+----------------------------------------------------------------
+- Midtrans (payment gateway)
+- RajaOngkir (ongkos kirim)
+- Uploadthing (file upload & CDN)
+- Google Analytics 4
+- Google Search Console
+- WhatsApp Business (klik tombol WA)
+- Google Maps embed (halaman kontak)
+
+----------------------------------------------------------------
+4.7 DATABASE (POSTGRESQL via PRISMA)
+----------------------------------------------------------------
+Tabel utama:
+- users (customer & admin)
+- products (produk)
+- product_images (foto produk)
+- product_variants (varian produk)
+- categories (kategori)
+- orders (pesanan)
+- order_items (detail item order)
+- payments (transaksi pembayaran)
+- addresses (alamat customer)
+- vouchers (kode promo)
+- voucher_usages (pemakaian voucher)
+- reviews (review produk)
+- wishlists (wishlist customer)
+- banners (banner homepage)
+- settings (pengaturan toko)
+- admin_logs (log aktivitas admin)
+- stock_logs (riwayat perubahan stok)
+
+----------------------------------------------------------------
+4.8 API ENDPOINTS (NEXT.JS API ROUTES)
+----------------------------------------------------------------
+
+>> Produk
+- GET  /api/products           (list produk + filter + pagination)
+- GET  /api/products/:slug     (detail produk)
+- GET  /api/products/search    (search produk)
+- POST /api/products           (admin: tambah produk)
+- PUT  /api/products/:id       (admin: edit produk)
+- DEL  /api/products/:id       (admin: hapus produk)
+
+>> Kategori
+- GET  /api/categories         (list kategori)
+- POST /api/categories         (admin: tambah)
+- PUT  /api/categories/:id     (admin: edit)
+- DEL  /api/categories/:id     (admin: hapus)
+
+>> Order
+- POST /api/orders             (buat order baru)
+- GET  /api/orders/:id         (cek status order)
+- GET  /api/admin/orders       (admin: list semua order)
+- PUT  /api/admin/orders/:id   (admin: update status)
+
+>> Payment
+- POST /api/payment/create     (buat transaksi Midtrans)
+- POST /api/payment/webhook    (webhook Midtrans)
+- GET  /api/payment/:orderId   (cek status bayar)
+
+>> Upload
+- POST /api/upload             (upload foto produk)
+
+>> Auth
+- POST /api/auth/register      (daftar customer)
+- POST /api/auth/[...nextauth] (NextAuth handler)
+
+>> Shipping
+- POST /api/shipping/cost      (kalkulasi ongkir RajaOngkir)
+- GET  /api/shipping/couriers  (list kurir tersedia)
+
+>> Voucher
+- POST /api/voucher/validate   (validasi kode voucher)
+
+>> Review
+- POST /api/reviews            (kirim review)
+- GET  /api/reviews/:productId (list review produk)
+
+
+================================================================
+  BAGIAN 5: ESTIMASI PENGERJAAN
+================================================================
+
+FASE 1 — CORE (3-4 minggu)
+- Setup project Next.js + PostgreSQL + Prisma schema
+- Auth admin (NextAuth)
+- CRUD produk + upload foto
+- Katalog + detail produk
+- Keranjang + checkout
+- Integrasi Midtrans
+- Manajemen order (admin)
+- Email konfirmasi otomatis
+
+FASE 2 — LENGKAP (2-3 minggu)
+- Akun customer (register, login, riwayat order)
+- Search & filter produk
+- Voucher & diskon
+- Laporan penjualan
+- SEO optimization
+- Integrasi RajaOngkir
+
+FASE 3 — POLISH (1-2 minggu)
+- Wishlist
+- Review produk
+- Manajemen konten (banner, testimoni)
+- Multi-role admin
+- Log aktivitas admin
+- Push notifikasi
+- Performa & optimasi
+
+================================================================
+  TOTAL ESTIMASI: 6-9 MINGGU (SOLO DEVELOPER)
+================================================================
+
+Tech Stack Final:
+- Frontend + Backend : Next.js 15 (App Router)
+- Database           : PostgreSQL (Neon / Supabase)
+- ORM                : Prisma
+- Auth               : NextAuth.js v5
+- Styling            : Tailwind CSS + shadcn/ui (admin)
+- Upload             : Uploadthing
+- Payment            : Midtrans
+- Ongkir             : RajaOngkir
+- Email              : Resend
+- Deploy             : Vercel
+- Storage CDN        : Uploadthing CDN
+
+================================================================
+  END OF DOCUMENT
+================================================================
